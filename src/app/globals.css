@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens da plataforma.
+ * `static` mantém todas as variáveis disponíveis (também em valores arbitrários e nas miniaturas).
+ *
+ * Direção visual: fundo branco, neutros esverdeados, uma única cor de marca (verde-pinho),
+ * formas direitas com raios hierárquicos, sombra só onde há profundidade real (a demonstração).
+ */
+@theme static {
+  /* Tipografia: uma família com carácter nos títulos (peso e tracking), neutra no texto corrido. */
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  /* Neutros */
+  --color-ink: #10201c;
+  --color-muted: #51615b;
+  --color-mist: #f1f4f2;
+  --color-line: #dce4e0;
+  --color-line-strong: #bfcbc5;
+
+  /* Marca: verde-pinho */
+  --color-brand-50: #eef6f2;
+  --color-brand-100: #d6ebe1;
+  --color-brand-200: #aed7c3;
+  --color-brand-300: #7dbba0;
+  --color-brand-400: #49997b;
+  --color-brand-500: #2a7c60;
+  --color-brand-600: #166a51;
+  --color-brand-700: #0e5b45;
+  --color-brand-800: #0b4838;
+  --color-brand-900: #083528;
+  --color-brand-950: #04201a;
+
+  /* Estados (erros e confirmações) */
+  --color-danger-50: #fef3f2;
+  --color-danger-200: #fecdca;
+  --color-danger-700: #b42318;
+
+  /* Forma */
+  --radius-control: 10px;
+  --shadow-float: 0 1px 2px rgb(16 32 28 / 0.06), 0 28px 56px -20px rgb(16 32 28 / 0.28);
+
+  /* Movimento: só na "montagem" da demonstração do hero */
+  --animate-build: build-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-awning: awning-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes build-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes awning-in {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background-color: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-line);
+  }
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /*
+   * Miniaturas de páginas: desenham-se à escala "real" (--design-w px de largura) e encolhem
+   * com o contentor graças às unidades cqw. Sem JavaScript.
+   * Todas as classes de espaçamento, tamanho de texto e raio do Tailwind passam a escalar.
+   */
+  .mock-frame {
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  .mock-scale {
+    --u: calc(100cqw / var(--design-w, 720));
+    --spacing: calc(var(--u) * 4);
+    --text-xs: calc(var(--u) * 12);
+    --text-sm: calc(var(--u) * 14);
+    --text-base: calc(var(--u) * 16);
+    --text-lg: calc(var(--u) * 18);
+    --text-xl: calc(var(--u) * 20);
+    --text-2xl: calc(var(--u) * 24);
+    --text-3xl: calc(var(--u) * 30);
+    --text-4xl: calc(var(--u) * 36);
+    --text-5xl: calc(var(--u) * 48);
+    --radius-md: calc(var(--u) * 6);
+    --radius-lg: calc(var(--u) * 8);
+    --radius-xl: calc(var(--u) * 12);
+    --radius-2xl: calc(var(--u) * 16);
+    --radius-control: calc(var(--u) * 10);
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+}
